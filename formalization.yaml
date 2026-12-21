@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős problem 1203: lower bounds, density-one divergence and a conditional reduction"
+  description: >-
+    For F(n) = max_k ω(n+k) log log k / log k (Erdős problem 1203, which asks whether
+    F(n) → ∞), we prove in Lean 4 that the supremum defining F(n) is finite, that F(n) ≥ 1 for
+    every n (which gives the known bound F(n) ≥ 1 - o(1) and the lower_bound variant of
+    formal-conjectures), that F(n) → ∞ outside a set of natural density zero, and that a
+    short-interval hypothesis on the number of distinct prime factors implies the full problem.
+    The full problem remains open.
+  authors:
+    - "evillalobosrequena"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "evillalobosrequena"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N05", "11N25", "11N37"]
+
+sources:
+  - title: "Erdős problem #1203"
+    authors:
+      - "Thomas Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+    id: "https://www.erdosproblems.com/1203"
+    type: "web post"
+    location: "https://www.erdosproblems.com/1203"
+    relationship: "independently-proves"
+    note: >-
+      The site states that F(n) ≥ 1 - o(1) is easy; we prove the stronger F(n) ≥ 1 for all n.
+      The density-zero statement and the conditional reduction are not on the site; the full
+      problem is open and not claimed.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "A survey of problems in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+    id: "MR 593525"
+    type: "article"
+    location: "Ann. Discrete Math. 6 (1980), 89-115, p. 107"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1203.lean"
+    relationship: "builds-on"
+    note: >-
+      The definition of F is copied verbatim from formal-conjectures; Erdos1203.lower_bound has
+      exactly the statement of its erdos_1203.variants.lower_bound, which is there left as sorry.
+
+status:
+  scope: >-
+    Proved: boundedness of the family defining F(n); F(n) ≥ 1 for all n; the formal-conjectures
+    lower_bound variant; for every M the set of n with F(n) ≤ M has natural density zero; and
+    the implication (for some A, ε > 0, every interval [n+16, n+(log n)^A] with n large contains
+    an integer with at least ε log log n distinct prime factors) ⇒ F(n) → ∞. Not proved: the
+    unconditional statement F(n) → ∞, which is the open Erdős problem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "Claude Code agent writing Lean, compiling with lake against Mathlib, and checking #print axioms"
+      cost:
+        wall_time: "about three hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud container"
+      prompting_notes: "The human chose the problem and approved the plan; the agent designed the proofs and wrote all Lean code."
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematical strategy and Lean code were produced by an AI agent and checked by the Lean
+    kernel; the human maintainer selected the problem, approved the plan and reviewed the statements.
+
+fidelity:
+  divergences: >-
+    None known for F and the lower_bound variant, which are verbatim copies of the
+    formal-conjectures statements. In Lean, log 0 = log 1 = 0 and division by zero is 0, so the
+    terms with k ≤ 2 differ from the informal expression, as in formal-conjectures.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Statements were compared by hand with formal-conjectures and erdosproblems.com; proofs are
+    kernel-checked and use only propext, Classical.choice and Quot.sound.
+
+alignment:
+  namespace: "Erdos1203"
+  statements:
+    - source: "erdosproblems.com/1203: the supremum defining F(n) is finite"
+      lean: "Erdos1203.bddAbove"
+    - source: "erdosproblems.com/1203: F(n) ≥ 1 - o(1) (strengthened to F(n) ≥ 1)"
+      lean: "Erdos1203.one_le_F"
+    - source: "formal-conjectures erdos_1203.variants.lower_bound"
+      lean: "Erdos1203.lower_bound"
+    - source: "new: F(n) → ∞ outside a set of density zero"
+      lean: "Erdos1203.density_F_le_zero"
+    - source: "new: short-interval hypothesis ⇒ erdos_1203"
+      lean: "Erdos1203.erdos_1203_of_shortInterval"
