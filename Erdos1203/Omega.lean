@@ -10,7 +10,7 @@ open scoped ArithmeticFunction.omega
 namespace Erdos1203Work
 
 lemma omega_eq_card (m : ℕ) : ω m = m.primeFactors.card := by
-  rw [ArithmeticFunction.cardDistinctFactors_apply, Nat.primeFactors, List.card_toFinset]
+  rw [ArithmeticFunction.cardDistinctFactors_eq_length_dedup_primeFactorsList, Nat.primeFactors, List.card_toFinset]
 
 /-- Elementary bound: `ω m ≤ z + log m / log z` for every `z > 1`. -/
 lemma omega_le (m : ℕ) {z : ℝ} (hz : 1 < z) : (ω m : ℝ) ≤ z + log m / log z := by

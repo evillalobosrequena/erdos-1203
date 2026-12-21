@@ -3,7 +3,7 @@
   "solution_module": "Solution",
   "theorem_names": ["Erdos1203.bddAbove", "Erdos1203.one_le_F", "Erdos1203.lower_bound",
     "Erdos1203.density_F_le_zero", "Erdos1203.erdos_1203_of_shortInterval"],
-  "definition_names": ["Erdos1203.F"],
+  "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
   "enable_nanoda": true
 }
