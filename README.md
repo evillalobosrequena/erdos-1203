@@ -27,6 +27,18 @@ and Turán's variance inequality together with the divergence of `∑ 1/p` shows
 at most `t` prime factors have density zero. The conditional reduction uses that
 `log x / x` decreases for `x ≥ e`, which gives `F n ≥ (ε/A) · log(A log log n)`.
 
+## The short-interval hypothesis
+
+**In words.** Fix constants A > 0 and ε > 0. The hypothesis says that, for every sufficiently large n, the short interval [n + 16, n + (log n)^A] contains at least one integer m with at least ε·log log n distinct prime factors. One pair (A, ε) suffices: A may be as large as we like and ε as small as we like. Under it, Lean proves F(n) ≥ (ε/A)·log(A·log log n), so F(n) → ∞.
+
+**How plausible it is.** By Hardy–Ramanujan, a typical integer near n has about log log n distinct prime factors, so the hypothesis asks only that a polylogarithmic window is not entirely atypical.
+
+Quantitatively, by Sathe–Selberg the proportion of m ≤ x with ω(m) ≤ ε·log log x is (log x)^{−Q(ε)+o(1)}, where Q(ε) = 1 − ε + ε·log ε > 0 for 0 < ε < 1. If these events were independent, the chance that all (log n)^A integers in the window fall below the threshold would be about (log n)^{−Q(ε)·(log n)^A}. For A > 1 this is smaller than any power of n, and for A = 1 it is n^{−Q(ε)·log log n}. Either way the sum over n converges. So the hypothesis is expected for every A ≥ 1 and every ε < 1.
+
+It is also only a little stronger than what is known. The Chinese remainder theorem already puts a multiple of the primorial y# with y ≈ A·log log n in the window, which gives ω(m) ≥ (1 + o(1))·A·log log n / log log log n unconditionally. The hypothesis asks for more by a factor of order log log log n, which grows extremely slowly.
+
+**Why it is not known.** Proving it for every interval, rather than for almost every one, requires controlling the large prime factors of integers in windows far shorter than any power of n. Sieve methods only control divisors smaller than the window length. Our unconditional density theorem `density_F_le_zero` is the "almost all n" counterpart.
+
 ## Building
 
 ```
